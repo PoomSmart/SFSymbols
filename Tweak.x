@@ -9,8 +9,12 @@
 static NSMutableArray <NSString *> *allPublicSymbols;
 static NSMutableArray <NSString *> *allPrivateSymbols;
 
+static NSString *supportRoot(void) {
+    return PS_ROOT_PATH_NS(@"/Library/Application Support/SFSymbols");
+}
+
 static NSBundle *bundleAtSupportPath(NSString *name) {
-    NSString *path = PS_ROOT_PATH_NS(([@"/Library/Application Support/SFSymbols/" stringByAppendingString:name]));
+    NSString *path = [supportRoot() stringByAppendingPathComponent:name];
     return [NSBundle bundleWithPath:path];
 }
 
@@ -54,6 +58,8 @@ static SFSSymbolAssetInfo *fillMissingAssetInfo(SFSSymbolAssetInfo *info, NSStri
 %hook NSBundle
 
 + (NSBundle *)bundleWithPath:(NSString *)path {
+    if ([path hasPrefix:supportRoot()])
+        return %orig;
     NSBundle *bundle = nil;
     if ([path hasSuffix:@"/CoreGlyphs.bundle"])
         bundle = publicBundle();
