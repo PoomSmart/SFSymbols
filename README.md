@@ -2,8 +2,6 @@
 
 Backports a newer SF Symbols catalog onto iOS 13 through 17. The glyph files come from the `com.ps.sfsymbolsassets` package. This tweak tells UIKit to open that catalog, and on iOS 13–15 it draws the newer layered glyphs in monochrome.
 
-The dylib is injected into processes that link UIKit (`com.apple.UIKit`), and only into apps and generic extensions.
-
 ## From a name to a glyph
 
 `systemImageNamed:` and SwiftUI `Image(systemName:)` end at a CoreGlyphs bundle. CoreUI opens that bundle's `Assets.car` and returns a `CUINamedVectorGlyph`. The glyph's rendition holds the SVG document the drawer paints.

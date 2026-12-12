@@ -109,9 +109,6 @@ static UIImage *SFSImageOrDrawn(NSString *name, UIImage *image) {
 
 %hook UIImage
 
-// Safari's toolbar asks for these names with a symbol configuration. iOS 14's
-// CoreGlyphs lookup returns nil when that configuration misses, and the button
-// then shows its accessibility title.
 + (UIImage *)systemImageNamed:(NSString *)name {
     UIImage *image = %orig;
     return SFSImageOrDrawn(name, image);
